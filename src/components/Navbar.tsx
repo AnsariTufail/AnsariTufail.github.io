@@ -24,7 +24,7 @@ const defaultItems: NavItem[] = [
   { label: 'Contact', href: '/contact' },
 ];
 
-export function Navbar({ logo = 'Priyanshu', items = defaultItems, className = '' }: NavbarProps) {
+export function Navbar({ logo = 'Tufail Ansari', items = defaultItems, className = '' }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (

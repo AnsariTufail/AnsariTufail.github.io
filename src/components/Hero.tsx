@@ -42,7 +42,7 @@ export function Hero({
           transition={{ duration: 0.6 }}
         >
           <Badge className="gradient-primary text-white border-0 px-6 py-3 text-sm md:text-base rounded-full">
-            ✨ Hii I'm Priyanshu
+            ✨ Hii I'm Mohd Tufail Ansari
           </Badge>
         </motion.div>
 
@@ -55,7 +55,7 @@ export function Hero({
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <h1 className="text-6xl md:text-8xl lg:text-9xl xl:text-[11rem] leading-[0.85] tracking-tight mb-4">
+            <h1 className="text-4xl md:text-4xl lg:text-6xl xl:text-[6rem] leading-[0.85] tracking-tight mb-4">
               <span className="bg-gradient-to-r from-foreground via-primary to-accent-cyan bg-clip-text text-transparent block">
                 Web App
               </span>

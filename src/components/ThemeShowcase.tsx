@@ -108,7 +108,7 @@ export function ThemeShowcase() {
       </div>
 
       {/* Interactive demo section */}
-      <motion.div 
+      {/* <motion.div 
         className="text-center bg-card/40 backdrop-blur-glass rounded-2xl p-8 border border-border/30"
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -140,7 +140,7 @@ export function ThemeShowcase() {
           <Badge variant="outline" className="border-primary/30 text-primary">New</Badge>
           <Badge variant="secondary" className="bg-secondary text-secondary-foreground">Beta</Badge>
         </div>
-      </motion.div>
+      </motion.div> */}
     </Section>
   );
 }
