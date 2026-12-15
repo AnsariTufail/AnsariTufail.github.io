@@ -17,7 +17,11 @@ const DEFAULT_CLOUDFLARE_WORKER_URL =
 function resolveContactApiUrl() {
   const configured = (import.meta.env.VITE_CONTACT_API_URL || '').trim();
   if (!configured) {
-    if (typeof window !== 'undefined' && window.location.hostname.endsWith('.github.io')) {
+    if (
+      typeof window !== 'undefined' &&
+      (window.location.hostname.endsWith('.github.io') ||
+        window.location.hostname.endsWith('.pages.dev'))
+    ) {
       return DEFAULT_CLOUDFLARE_WORKER_URL;
     }
     return '/api/contact';

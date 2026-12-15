@@ -1,6 +1,8 @@
 import { processContactSubmission } from '../../server/brevoMailer.js';
 
 const DEFAULT_ALLOWED_ORIGINS = [
+  'https://tufailansari.pages.dev',
+  'https://tufail-portfolio.pages.dev',
   'https://tufailansari.github.io',
   'https://ansaritufail.github.io',
   'http://127.0.0.1:5173',
