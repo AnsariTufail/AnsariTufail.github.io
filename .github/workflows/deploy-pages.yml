@@ -44,7 +44,7 @@ jobs:
       - name: Build production bundle
         env:
           VITE_BASE_PATH: ${{ steps.paths.outputs.base }}
-          VITE_CONTACT_API_URL: ${{ vars.VITE_CONTACT_API_URL || '/api/contact' }}
+          VITE_CONTACT_API_URL: ${{ vars.VITE_CONTACT_API_URL || 'https://tufail-portfolio-contact.tufailansari79.workers.dev/api/contact' }}
         run: npm run build
 
       - name: Setup Pages

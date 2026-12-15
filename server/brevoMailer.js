@@ -163,7 +163,9 @@ export async function processContactSubmission({ body, env = process.env, client
 
     if (!response.ok) {
       const errText = await response.text().catch(() => '');
-      console.error('Brevo API error:', response.status, errText);
+      console.error(
+        JSON.stringify({ event: 'brevo_api_error', status: response.status, detail: errText })
+      );
       return {
         status: 502,
         payload: {
@@ -173,6 +175,7 @@ export async function processContactSubmission({ body, env = process.env, client
       };
     }
 
+    console.log(JSON.stringify({ event: 'contact_email_sent', subject: cleanSubject }));
     return {
       status: 200,
       payload: {
@@ -181,7 +184,12 @@ export async function processContactSubmission({ body, env = process.env, client
       },
     };
   } catch (error) {
-    console.error('Brevo request failed:', error instanceof Error ? error.message : 'Unknown error');
+    console.error(
+      JSON.stringify({
+        event: 'brevo_request_failed',
+        message: error instanceof Error ? error.message : 'Unknown error',
+      })
+    );
     return {
       status: 502,
       payload: {

@@ -11,9 +11,17 @@ import {
 const COOLDOWN_MS = 15000;
 const MIN_HUMAN_INTERACTION_MS = 1500;
 
+const DEFAULT_CLOUDFLARE_WORKER_URL =
+  'https://tufail-portfolio-contact.tufailansari79.workers.dev/api/contact';
+
 function resolveContactApiUrl() {
   const configured = (import.meta.env.VITE_CONTACT_API_URL || '').trim();
-  if (!configured) return '/api/contact';
+  if (!configured) {
+    if (typeof window !== 'undefined' && window.location.hostname.endsWith('.github.io')) {
+      return DEFAULT_CLOUDFLARE_WORKER_URL;
+    }
+    return '/api/contact';
+  }
   if (configured.startsWith('/')) return configured;
 
   try {
