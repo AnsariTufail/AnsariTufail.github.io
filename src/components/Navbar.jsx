@@ -9,6 +9,7 @@ const NAV_ITEMS = [
   { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
   { id: 'wordpress', label: 'WordPress' },
+  { id: 'team', label: 'Team' },
   { id: 'contact', label: 'Contact' },
 ];
 

@@ -173,7 +173,7 @@ export function ContactSection() {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.55 }}
         >
-          <div className="section-eyebrow">06 · Get In Touch</div>
+          <div className="section-eyebrow">07 · Get In Touch</div>
           <h2 className="section-title">Let&apos;s Build Something Impactful</h2>
           <p className="section-subtitle">
             Looking for a Frontend Developer (React.js, TypeScript &amp; WordPress UI)? Reach out directly via email, phone, or the inquiry form below.

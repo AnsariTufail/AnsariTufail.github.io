@@ -330,3 +330,42 @@ export const EDUCATION = [
     type: 'degree',
   },
 ];
+
+export const TEAM_COLLABORATORS = [
+  {
+    id: 'abhishek-goud',
+    name: 'Abhishek Goud',
+    initials: 'AG',
+    role: 'Senior Laravel Developer & Backend Engineer',
+    collaborationFocus: 'Backend Architecture & APIs',
+    summary:
+      'Partners on backend architecture, Laravel/PHP services, REST API design, and scalable MySQL/PostgreSQL databases for end-to-end web products.',
+    stack: ['Laravel', 'PHP', 'REST APIs', 'MySQL', 'PostgreSQL', 'Node.js'],
+    portfolioUrl: 'https://abhishekrgoud.github.io/',
+    accent: 'cyan',
+  },
+  {
+    id: 'chandankumar-yadav',
+    name: 'Chandankumar S. Yadav',
+    initials: 'CY',
+    role: 'PHP & Laravel Developer',
+    collaborationFocus: 'Workflows & Integrations',
+    summary:
+      'Brings 4+ years of backend engineering across Laravel 8–12, JWT authentication, third-party payment integrations, and reliable admin portal workflows.',
+    stack: ['PHP', 'Laravel 8–12', 'REST APIs', 'JWT', 'MySQL', 'PostgreSQL'],
+    portfolioUrl: 'https://ychandan93.github.io/',
+    accent: 'violet',
+  },
+  {
+    id: 'sagar-khandekar',
+    name: 'Sagar Rajaram Khandekar',
+    initials: 'SK',
+    role: 'Software Tester & QA Engineer',
+    collaborationFocus: 'QA Automation & Release Readiness',
+    summary:
+      'Leads quality assurance across functional regression, Postman API verification, and Playwright/Selenium browser automation with CI/CD checks.',
+    stack: ['Playwright', 'Selenium', 'Postman', 'API Testing', 'TestNG', 'CI/CD'],
+    portfolioUrl: 'https://sagarkhandekar012-cmyk.github.io/sagarkhandekar/',
+    accent: 'emerald',
+  },
+];

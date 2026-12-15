@@ -8,9 +8,10 @@ import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
 import { ProjectsSection } from './components/ProjectsSection';
+import { TeamSection } from './components/TeamSection';
 import { WordPressSection } from './components/WordPressSection';
 
-const SECTION_IDS = ['top', 'about', 'skills', 'experience', 'projects', 'wordpress', 'contact'];
+const SECTION_IDS = ['top', 'about', 'skills', 'experience', 'projects', 'wordpress', 'team', 'contact'];
 
 export function App() {
   const [theme, setTheme] = useState(() => readSafeTheme());
@@ -88,6 +89,7 @@ export function App() {
           <ExperienceSection />
           <ProjectsSection />
           <WordPressSection />
+          <TeamSection />
           <ContactSection />
         </main>
 
