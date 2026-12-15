@@ -45,10 +45,15 @@ jobs:
         env:
           VITE_BASE_PATH: ${{ steps.paths.outputs.base }}
           VITE_CONTACT_API_URL: ${{ vars.VITE_CONTACT_API_URL || 'https://tufail-portfolio-contact.tufailansari79.workers.dev/api/contact' }}
-        run: npm run build
+        run: |
+          npm run build
+          touch dist/.nojekyll
+          cp dist/index.html dist/404.html
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
