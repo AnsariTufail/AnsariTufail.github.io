@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, Moon, Sun, X } from 'lucide-react';
+import { Download, Menu, Moon, Sun, X } from 'lucide-react';
 import { useState } from 'react';
-import { PROFILE } from '../data/resumeData';
+import { PROFILE, RESUME_PDF_FILENAME, RESUME_PDF_URL } from '../data/resumeData';
 
 const NAV_ITEMS = [
   { id: 'about', label: 'About' },
@@ -65,6 +65,17 @@ export function Navbar({ theme, onToggleTheme, activeSection }) {
           </motion.button>
 
           <motion.a
+            href={RESUME_PDF_URL}
+            download={RESUME_PDF_FILENAME}
+            className="btn btn-secondary btn-sm nav-cta-desktop"
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.96 }}
+          >
+            <Download size={15} />
+            <span>Resume</span>
+          </motion.a>
+
+          <motion.a
             href="#contact"
             className="btn btn-primary btn-sm nav-cta-desktop"
             whileHover={{ scale: 1.04 }}
@@ -105,6 +116,16 @@ export function Navbar({ theme, onToggleTheme, activeSection }) {
                   {item.label}
                 </a>
               ))}
+              <a
+                href={RESUME_PDF_URL}
+                download={RESUME_PDF_FILENAME}
+                className="btn btn-secondary btn-sm"
+                style={{ marginTop: 8 }}
+                onClick={() => setMenuOpen(false)}
+              >
+                <Download size={15} />
+                <span>Download Resume</span>
+              </a>
               <a
                 href="#contact"
                 className="btn btn-primary btn-sm"

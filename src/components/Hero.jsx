@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Check, Copy, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowRight, Check, Copy, Download, Mail, MapPin, Phone } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { MARQUEE_STACK, PROFILE } from '../data/resumeData';
+import { MARQUEE_STACK, PROFILE, RESUME_PDF_FILENAME, RESUME_PDF_URL } from '../data/resumeData';
 
 const ROTATING_ROLES = [
   'React.js & TypeScript Frontend Engineer',
@@ -92,6 +92,17 @@ export function Hero() {
               >
                 <span>Explore Projects</span>
                 <ArrowRight size={17} />
+              </motion.a>
+
+              <motion.a
+                href={RESUME_PDF_URL}
+                download={RESUME_PDF_FILENAME}
+                className="btn btn-secondary"
+                whileHover={{ scale: 1.03, y: -2 }}
+                whileTap={{ scale: 0.97 }}
+              >
+                <Download size={17} />
+                <span>Download Resume</span>
               </motion.a>
 
               <motion.a

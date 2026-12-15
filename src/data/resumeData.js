@@ -1,3 +1,7 @@
+export const RESUME_PDF_FILENAME = 'Mohd-Tufail-Ansari-Resume.pdf';
+
+export const RESUME_PDF_URL = `${import.meta.env?.BASE_URL || '/'}${RESUME_PDF_FILENAME}`;
+
 export const PROFILE = {
   name: 'Mohd Tufail Ansari',
   shortName: 'Tufail.dev',
