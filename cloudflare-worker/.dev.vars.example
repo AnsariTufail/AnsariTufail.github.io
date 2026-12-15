@@ -1,0 +1,2 @@
+# Copy to cloudflare-worker/.dev.vars for local `wrangler dev` testing
+BREVO_API_KEY=your-brevo-api-key

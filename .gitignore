@@ -4,5 +4,7 @@ dist
 .env.*
 !.env.example
 *.local
+.dev.vars
+.wrangler
 tsconfig.tsbuildinfo
 .vercel

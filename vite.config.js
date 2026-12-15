@@ -2,31 +2,37 @@ import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import { processContactSubmission, readJsonBody } from './server/brevoMailer.js';
 
-const STRICT_CSP = [
-  "default-src 'self'",
-  "script-src 'self'",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' https://fonts.gstatic.com",
-  "img-src 'self' data:",
-  "connect-src 'self'",
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'self' mailto:",
-  "frame-ancestors 'none'",
-].join('; ');
+function buildCsp({ isDev, contactApiOrigin }) {
+  const connectSources = ["'self'"];
+  if (contactApiOrigin) connectSources.push(contactApiOrigin);
+  if (isDev) connectSources.push('ws:', 'wss:');
 
-const DEV_CSP = [
-  "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' https://fonts.gstatic.com",
-  "img-src 'self' data:",
-  "connect-src 'self' ws: wss:",
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'self' mailto:",
-  "frame-ancestors 'none'",
-].join('; ');
+  return [
+    "default-src 'self'",
+    isDev ? "script-src 'self' 'unsafe-inline'" : "script-src 'self'",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src 'self' https://fonts.gstatic.com",
+    "img-src 'self' data:",
+    `connect-src ${connectSources.join(' ')}`,
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self' mailto:",
+    "frame-ancestors 'none'",
+  ].join('; ');
+}
+
+function getContactApiOrigin(rawUrl) {
+  if (!rawUrl || rawUrl.startsWith('/')) return '';
+  try {
+    const parsed = new URL(rawUrl);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return parsed.origin;
+    }
+  } catch {
+    return '';
+  }
+  return '';
+}
 
 const BASE_SECURITY_HEADERS = {
   'X-Content-Type-Options': 'nosniff',
@@ -82,8 +88,11 @@ function brevoContactDevPlugin(env) {
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
+  const contactApiOrigin = getContactApiOrigin((env.VITE_CONTACT_API_URL || '').trim());
+  const basePath = (env.VITE_BASE_PATH || '/').trim() || '/';
 
   return {
+    base: basePath,
     plugins: [react(), brevoContactDevPlugin(env)],
     resolve: {
       preserveSymlinks: true,
@@ -99,14 +108,14 @@ export default defineConfig(({ mode }) => {
       },
       headers: {
         ...BASE_SECURITY_HEADERS,
-        'Content-Security-Policy': DEV_CSP,
+        'Content-Security-Policy': buildCsp({ isDev: true, contactApiOrigin }),
       },
     },
     preview: {
       host: '127.0.0.1',
       headers: {
         ...BASE_SECURITY_HEADERS,
-        'Content-Security-Policy': STRICT_CSP,
+        'Content-Security-Policy': buildCsp({ isDev: false, contactApiOrigin }),
       },
     },
   };

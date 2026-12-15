@@ -1,0 +1,10 @@
+name = "tufail-portfolio-contact"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+BREVO_SENDER_EMAIL = "tufailansari79@gmail.com"
+BREVO_SENDER_NAME = "Mohd Tufail Ansari Portfolio"
+BREVO_RECIPIENT_EMAIL = "tufailansari79@gmail.com"
+BREVO_RECIPIENT_NAME = "Mohd Tufail Ansari"
+ALLOWED_ORIGINS = "https://tufailansari.github.io,https://ansaritufail.github.io,http://127.0.0.1:5173,http://localhost:5173"

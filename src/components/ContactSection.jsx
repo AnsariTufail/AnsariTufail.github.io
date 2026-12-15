@@ -11,6 +11,29 @@ import {
 const COOLDOWN_MS = 15000;
 const MIN_HUMAN_INTERACTION_MS = 1500;
 
+function resolveContactApiUrl() {
+  const configured = (import.meta.env.VITE_CONTACT_API_URL || '').trim();
+  if (!configured) return '/api/contact';
+  if (configured.startsWith('/')) return configured;
+
+  try {
+    const parsed = new URL(configured);
+    if (
+      parsed.protocol === 'https:' ||
+      parsed.hostname === '127.0.0.1' ||
+      parsed.hostname === 'localhost'
+    ) {
+      return parsed.toString();
+    }
+  } catch {
+    // Fallback to same-origin endpoint if configured URL is invalid
+  }
+
+  return '/api/contact';
+}
+
+const CONTACT_API_URL = resolveContactApiUrl();
+
 export function ContactSection() {
   const [copiedField, setCopiedField] = useState(null);
   const [name, setName] = useState('');
@@ -89,7 +112,7 @@ export function ContactSection() {
 
     setIsSubmitting(true);
     try {
-      const response = await fetch('/api/contact', {
+      const response = await fetch(CONTACT_API_URL, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
